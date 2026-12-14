@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>杖と剣の伝説｜ギルドメンバー募集画像メーカー</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: ゴシック体(Noto Sans JP) & 明朝体(Shippori Mincho) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            serif: ['"Shippori Mincho"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    /* チェック柄の透明背景（プレビュー外枠用） */
+    .canvas-stage-bg {
+      background-color: #090d16;
+      background-image: radial-gradient(#1e293b 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ヘッダー -->
+  <header class="bg-slate-900/90 border-b border-slate-800 sticky top-0 z-30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500/20 to-indigo-500/20 border border-amber-400/40 flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/>
+            <path d="M13 19l6-6"/>
+            <path d="M16 16l4 4"/>
+            <path d="M19 21l2-2"/>
+            <path d="M9.5 6.5L17 3l4 4-3.5 7.5"/>
+            <path d="M3 21l6-6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30">杖と剣の伝説</span>
+            <span class="text-xs text-slate-400 hidden sm:inline">SNS・Discord投稿用フライヤー作成</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold text-white tracking-tight mt-0.5">ギルドメンバー募集画像メーカー</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnSample" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          サンプル反映
+        </button>
+        <button type="button" id="btnReset" class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-800/70 hover:bg-rose-950/50 text-slate-300 hover:text-rose-300 border border-slate-700/80 transition cursor-pointer">
+          クリア
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- 左側パネル：デザイン設定＆募集内容入力フォーム -->
+    <section class="lg:col-span-6 bg-slate-900/85 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-6">
+      
+      <!-- 1. デザイン・レイアウト設定 -->
+      <div class="space-y-4">
+        <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2 border-b border-slate-800 pb-2.5">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          1. デザイン・サイズ設定
+        </h2>
+
+        <!-- カラーテーマ選択 -->
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-2">テーマ＆カラー</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="themeSelector">
+            <button type="button" data-theme="royal" class="theme-btn active flex items-center gap-2 p-2.5 rounded-xl border border-amber-400 bg-slate-950 text-left transition cursor-pointer">
+              <span class="w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 to-indigo-900 border border-amber-200/50 shrink-0"></span>
+              <span class="text-xs font-bold text-white leading-tight">王道<br><span class="text-[10px] font-normal text-slate-400">金＆濃紺</span></span>
+            </button>
+            <button type="button" data-theme="emerald" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-left hover:border-slate-500 transition cursor-pointer">
+              <span class="w-5 h-5 rounded-full bg-gradient-to-br from-emerald-300 to-teal-950 border border-emerald-200/50 shrink-0"></span>
+              <span class="text-xs font-bold text-white leading-tight">深緑の森<br><span class="text-[10px] font-normal text-slate-400">緑＆金</span></span>
+            </button>
+            <button type="button" data-theme="sunset" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-left hover:border-slate-500 transition cursor-pointer">
+              <span class="w-5 h-5 rounded-full bg-gradient-to-br from-orange-400 to-stone-900 border border-orange-200/50 shrink-0"></span>
+              <span class="text-xs font-bold text-white leading-tight">夕映え<br><span class="text-[10px] font-normal text-slate-400">暖色＆茶</span></span>
+            </button>
+            <button type="button" data-theme="modern" class="theme-btn flex items-center gap-2 p-2.5 rounded-xl border border-slate-700 bg-slate-950 text-left hover:border-slate-500 transition cursor-pointer">
+              <span class="w-5 h-5 rounded-full bg-gradient-to-br from-sky-400 to-slate-100 border border-sky-300 shrink-0"></span>
+              <span class="text-xs font-bold text-white leading-tight">白銀モダン<br><span class="text-[10px] font-normal text-slate-400">白＆蒼</span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- アスペクト比＆フォント切り替え -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">画像サイズ（比率）</label>
+            <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800" id="aspectSelector">
+              <button type="button" data-aspect="landscape" class="aspect-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition cursor-pointer">
+                横長 16:9
+              </button>
+              <button type="button" data-aspect="portrait" class="aspect-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
+                縦長 4:5
+              </button>
+              <button type="button" data-aspect="square" class="aspect-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer">
+                正方形 1:1
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">フォントスタイル</label>
+            <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800" id="fontSelector">
+              <button type="button" data-font="serif" class="font-btn py-1.5 px-2 rounded-lg text-xs font-bold font-serif bg-amber-500/20 text-amber-300 border border-amber-400/50 transition cursor-pointer">
+                明朝ファンタジー
+              </button>
+              <button type="button" data-font="sans" class="font-btn py-1.5 px-2 rounded-lg text-xs font-medium font-sans text-slate-400 hover:text-white transition cursor-pointer">
+                ゴシックくっきり
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 背景画像アップロード＆調整 -->
+        <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              背景スクリーンショット（任意）
+            </span>
+            <div class="flex items-center gap-2">
+              <label for="bgImageInput" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 border border-slate-700 transition cursor-pointer">
+                画像を選択
+              </label>
+              <input type="file" id="bgImageInput" accept="image/*" class="hidden" />
+              <button type="button" id="btnRemoveBg" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-xs text-rose-300 border border-rose-800/60 transition cursor-pointer">
+                解除
+              </button>
+            </div>
+          </div>
+
+          <!-- スライダー（暗さ・ぼかし） -->
+          <div id="bgControls" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 opacity-50 pointer-events-none transition-opacity">
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>背景の暗さ（文字の見やすさ）</span>
+                <span id="overlayValText" class="font-mono text-amber-300">65%</span>
+              </div>
+              <input type="range" id="bgOverlay" min="15" max="90" value="65" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>背景のぼかし</span>
+                <span id="blurValText" class="font-mono text-amber-300">2px</span>
+              </div>
+              <input type="range" id="bgBlur" min="0" max="12" value="2" class="w-full accent-amber-400 cursor-pointer" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 募集内容の入力 -->
+      <div class="space-y-4 pt-2 border-t border-slate-800">
+        <h2 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          2. 募集内容の入力
+        </h2>
+
+        <!-- 見出しタイトル -->
+        <div>
+          <label for="bannerTitle" class="block text-xs font-bold text-slate-300 mb-1">募集タイトル（見出し）</label>
+          <input type="text" id="bannerTitle" value="ギルドメンバー募集" placeholder="例：ギルドメンバー募集" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <!-- ギルド名 / サーバー / 人数 -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-5">
+            <label for="guildName" class="block text-xs font-bold text-slate-300 mb-1">ギルド名</label>
+            <input type="text" id="guildName" placeholder="例：星屑の旅団" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+          </div>
+          <div class="sm:col-span-3">
+            <label for="serverName" class="block text-xs font-bold text-slate-300 mb-1">サーバー</label>
+            <input type="text" id="serverName" placeholder="例：S12" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-xs font-bold text-slate-300 mb-1">現在の人数</label>
+            <div class="flex items-center gap-1.5">
+              <input type="text" id="currentMembers" placeholder="45" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-2 py-2 text-sm text-white text-center placeholder-slate-500 outline-none" />
+              <span class="text-slate-400 text-xs font-bold">/</span>
+              <input type="text" id="maxMembers" placeholder="60" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-2 py-2 text-sm text-white text-center placeholder-slate-500 outline-none" />
+              <span class="text-xs text-slate-400 shrink-0">人</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- プレイスタイル -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-bold text-slate-300">プレイスタイル（タグ選択＆自由編集）</label>
+            <span class="text-[11px] text-slate-400">バッジとして描画されます</span>
+          </div>
+          <div id="styleChips" class="flex flex-wrap gap-1.5 mb-2">
+            <button type="button" data-style="まったり" class="style-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400/60 transition cursor-pointer">まったり</button>
+            <button type="button" data-style="ガチ" class="style-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400/60 transition cursor-pointer">ガチ</button>
+            <button type="button" data-style="無言OK" class="style-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400/60 transition cursor-pointer">無言OK</button>
+            <button type="button" data-style="雑談歓迎" class="style-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400/60 transition cursor-pointer">雑談歓迎</button>
+            <button type="button" data-style="イベント協力" class="style-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400/60 transition cursor-pointer">イベント協力</button>
+            <button type="button" data-style="初心者歓迎" class="style-chip px-2.5 py-1 rounded-lg text-xs font-medium border border-slate-700 bg-slate-950 text-slate-300 hover:border-amber-400/60 transition cursor-pointer">初心者歓迎</button>
+          </div>
+          <input type="text" id="playStyleText" placeholder="「 / 」区切りで複数タグになります（例：まったり / 無言OK / 雑談歓迎）" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 focus:ring-1 focus:ring-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <!-- 募集要項 -->
+        <div class="space-y-3 pt-2 border-t border-slate-800/80">
+          <div class="text-xs font-bold text-emerald-400">【募集要項】</div>
+          
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="powerReq" class="text-xs font-bold text-slate-300">戦力 / レベル条件</label>
+              <div class="flex gap-1">
+                <button type="button" data-target="powerReq" data-val="制限なし（初心者さんも大歓迎！）" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">制限なし</button>
+                <button type="button" data-target="powerReq" data-val="戦力〇〇万以上（目安）" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">戦力指定</button>
+              </div>
+            </div>
+            <input type="text" id="powerReq" placeholder="例：制限なし（毎日コツコツ遊べる方）" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="loginFreq" class="text-xs font-bold text-slate-300">ログイン頻度</label>
+              <div class="flex gap-1">
+                <button type="button" data-target="loginFreq" data-val="毎日ログイン（連絡なし3日未ログインで除名）" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">3日未ログイン除名</button>
+                <button type="button" data-target="loginFreq" data-val="マイペースOK（7日未ログインで整理対象）" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">まったり（7日）</button>
+              </div>
+            </div>
+            <input type="text" id="loginFreq" placeholder="例：毎日ログイン（事前連絡なしの3日以上未ログインで除名）" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="guildEvent" class="text-xs font-bold text-slate-300">ギルドイベント</label>
+              <div class="flex gap-1">
+                <button type="button" data-target="guildEvent" data-val="参加自由・ノルマなし（可能な範囲で協力）" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">参加自由</button>
+                <button type="button" data-target="guildEvent" data-val="積極参加歓迎！みんなで報酬コンプ目標" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">積極参加</button>
+              </div>
+            </div>
+            <input type="text" id="guildEvent" placeholder="例：参加自由、可能な範囲で協力" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+          </div>
+        </div>
+
+        <!-- ギルドの雰囲気・一言 -->
+        <div class="pt-2 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <label for="guildMessage" class="text-xs font-bold text-emerald-400">【ギルドの雰囲気・一言】</label>
+            <div class="flex gap-1">
+              <button type="button" data-msg="まったり" class="msg-preset text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 cursor-pointer">＋まったり</button>
+              <button type="button" data-msg="アクティブ" class="msg-preset text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 cursor-pointer">＋協力・上位</button>
+              <button type="button" data-msg="合併" class="msg-preset text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-200 border border-slate-700 cursor-pointer">＋合流歓迎</button>
+            </div>
+          </div>
+          <textarea id="guildMessage" rows="3" placeholder="例：マイペースに楽しんでいるギルドです！無言でも挨拶だけでもOK。イベント報酬を一緒に狙える方大歓迎です！" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition resize-y"></textarea>
+        </div>
+
+        <!-- 加入方法 -->
+        <div class="pt-2 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <label for="joinMethod" class="text-xs font-bold text-emerald-400">【加入方法】</label>
+            <div class="flex gap-1">
+              <button type="button" data-target="joinMethod" data-val="ゲーム内から直接申請OK（自動承認）" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">直接申請OK</button>
+              <button type="button" data-target="joinMethod" data-val="申請前にリプライまたはDMをお願いします" class="quick-fill text-[11px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">事前リプ/DM</button>
+            </div>
+          </div>
+          <input type="text" id="joinMethod" placeholder="例：直接申請OK / 申請前にリプライまたはDMをお願いします" class="w-full rounded-xl bg-slate-950 border border-slate-700/80 focus:border-amber-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 右側パネル：リアルタイムCanvasプレビュー＆PNGダウンロード -->
+    <section class="lg:col-span-6 lg:sticky lg:top-20 space-y-4">
+      <div class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+        
+        <!-- プレビュー上部バー -->
+        <div class="bg-slate-950 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-bold text-white">リアルタイム画像プレビュー</span>
+          </div>
+          <span id="resolutionBadge" class="text-xs font-mono px-2.5 py-0.5 rounded-md bg-slate-800 text-amber-300 border border-slate-700">1200 × 675 px</span>
+        </div>
+
+        <!-- Canvasプレビューステージ -->
+        <div class="canvas-stage-bg p-3 sm:p-5 flex items-center justify-center min-h-[320px]">
+          <div class="w-full flex items-center justify-center">
+            <canvas id="posterCanvas" class="max-w-full max-h-[62vh] w-auto h-auto rounded-lg shadow-2xl border border-white/10"></canvas>
+          </div>
+        </div>
+
+        <!-- PNGダウンロードアクションエリア -->
+        <div class="p-4 bg-slate-950 border-t border-slate-800 space-y-2.5">
+          <button type="button" id="btnDownload" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 active:scale-[0.99] text-slate-950 font-black text-sm sm:text-base shadow-lg shadow-amber-950/50 transition flex items-center justify-center gap-2 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <span>画像をダウンロード（PNG）</span>
+          </button>
+          <p class="text-[11px] text-center text-slate-400">
+            高解像度PNG画像として保存されます。DiscordやX（Twitter）にそのまま添付して投稿できます！
+          </p>
+        </div>
+      </div>
+
+      <!-- Tipsカード -->
+      <div class="bg-slate-900/70 border border-slate-800/90 rounded-xl p-4 text-xs text-slate-300 space-y-1.5">
+        <div class="font-bold text-amber-300 flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          綺麗な募集チラシを作るコツ
+        </div>
+        <ul class="list-disc list-inside text-slate-400 space-y-1 pl-1">
+          <li>ゲーム内のギルドホームやキャラ集合スクショを「背景スクリーンショット」に設定すると一気に本格的になります。</li>
+          <li>文字が読みにくい場合は「背景の暗さ」スライダーを <span class="text-slate-200 font-medium">65%〜80%</span> 程度に上げてみてください。</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- トースト通知 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-sm font-bold border border-emerald-400/40">
+      <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+      <span id="toastText">PNG画像を保存しました！</span>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. テーマ・アスペクト比・プリセット定義
+    // ==========================================
+    const THEMES = {
+      royal: {
+        name: '王道ファンタジー',
+        bgGrad: ['#0b1124', '#172347', '#090e1d'],
+        accent: '#f5c767',
+        accentSub: '#fde68a',
+        accentDark: '#92681a',
+        cardBg: 'rgba(13, 20, 42, 0.78)',
+        cardBorder: 'rgba(245, 199, 103, 0.45)',
+        tagBg: 'rgba(245, 199, 103, 0.18)',
+        tagText: '#fde68a',
+        tagBorder: 'rgba(245, 199, 103, 0.55)',
+        textMain: '#ffffff',
+        textSub: '#cbd5e1',
+        labelColor: '#f5c767',
+        isLight: false
+      },
+      emerald: {
+        name: '深緑の森',
+        bgGrad: ['#061c17', '#0f382e', '#051410'],
+        accent: '#34d399',
+        accentSub: '#facc15',
+        accentDark: '#065f46',
+        cardBg: 'rgba(7, 28, 22, 0.80)',
+        cardBorder: 'rgba(52, 211, 153, 0.45)',
+        tagBg: 'rgba(52, 211, 153, 0.18)',
+        tagText: '#a7f3d0',
+        tagBorder: 'rgba(52, 211, 153, 0.55)',
+        textMain: '#ffffff',
+        textSub: '#d1fae5',
+        labelColor: '#6ee7b7',
+        isLight: false
+      },
+      sunset: {
+        name: '夕映えギルド',
+        bgGrad: ['#23110d', '#471d14', '#170b09'],
+        accent: '#fb923c',
+        accentSub: '#fed7aa',
+        accentDark: '#9a3412',
+        cardBg: 'rgba(28, 14, 11, 0.80)',
+        cardBorder: 'rgba(251, 146, 60, 0.45)',
+        tagBg: 'rgba(251, 146, 60, 0.20)',
+        tagText: '#ffedd5',
+        tagBorder: 'rgba(251, 146, 60, 0.55)',
+        textMain: '#ffffff',
+        textSub: '#fed7aa',
+        labelColor: '#fdba74',
+        isLight: false
+      },
+      modern: {
+        name: '白銀モダン',
+        bgGrad: ['#f8fafc', '#e2e8f0', '#cbd5e1'],
+        accent: '#0284c7',
+        accentSub: '#1e3a8a',
+        accentDark: '#0369a1',
+        cardBg: 'rgba(255, 255, 255, 0.88)',
+        cardBorder: 'rgba(2, 132, 199, 0.45)',
+        tagBg: 'rgba(2, 132, 199, 0.12)',
+        tagText: '#0369a1',
+        tagBorder: 'rgba(2, 132, 199, 0.45)',
+        textMain: '#0f172a',
+        textSub: '#334155',
+        labelColor: '#0284c7',
+        isLight: true
+      }
+    };
+
+    const ASPECTS = {
+      landscape: { width: 1200, height: 675, label: '1200 × 675 px' },
+      portrait:  { width: 1080, height: 1350, label: '1080 × 1350 px' },
+      square:    { width: 1080, height: 1080, label: '1080 × 1080 px' }
+    };
+
+    const MESSAGE_PRESETS = {
+      'まったり': 'マイペースに楽しんでいるギルドです！無言でも挨拶だけでもOK。イベント報酬を一緒に狙える方、初心者さんも大歓迎です！',
+      'アクティブ': '毎日ログインしてギルドイベント上位を目指しています！攻略情報の共有や雑談も活発なので、一緒に強くなれる仲間を募集中です！',
+      '合併': '現在アクティブメンバー強化中！お一人での加入はもちろん、少人数ギルド様ごとの合流・合併のご相談も歓迎しています。お気軽にDMください！'
+    };
+
+    // アプリケーション状態
+    const state = {
+      theme: 'royal',
+      aspect: 'landscape',
+      font: 'serif',
+      bgImage: null,
+      bgOverlay: 0.65,
+      bgBlur: 2,
+      selectedStyles: []
+    };
+
+    // DOM要素のキャッシュ
+    const canvas = document.getElementById('posterCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const els = {
+      bannerTitle: document.getElementById('bannerTitle'),
+      guildName: document.getElementById('guildName'),
+      serverName: document.getElementById('serverName'),
+      currentMembers: document.getElementById('currentMembers'),
+      maxMembers: document.getElementById('maxMembers'),
+      playStyleText: document.getElementById('playStyleText'),
+      powerReq: document.getElementById('powerReq'),
+      loginFreq: document.getElementById('loginFreq'),
+      guildEvent: document.getElementById('guildEvent'),
+      guildMessage: document.getElementById('guildMessage'),
+      joinMethod: document.getElementById('joinMethod'),
+      bgImageInput: document.getElementById('bgImageInput'),
+      btnRemoveBg: document.getElementById('btnRemoveBg'),
+      bgControls: document.getElementById('bgControls'),
+      bgOverlay: document.getElementById('bgOverlay'),
+      bgBlur: document.getElementById('bgBlur'),
+      overlayValText: document.getElementById('overlayValText'),
+      blurValText: document.getElementById('blurValText'),
+      resolutionBadge: document.getElementById('resolutionBadge'),
+      btnDownload: document.getElementById('btnDownload'),
+      btnSample: document.getElementById('btnSample'),
+      btnReset: document.getElementById('btnReset'),
+      toast: document.getElementById('toast'),
+      toastText: document.getElementById('toastText')
+    };
+
+    // ==========================================
+    // 2. Canvas描画ヘルパー関数
+    // ==========================================
+
+    // 角丸矩形パス生成
+    function roundRectPath(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    // 日本語対応の自動折り返し描画（最大行数制限・省略記号付き）
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      if (!text) return 0;
+      const paragraphs = text.split('\n');
+      let lines = [];
+
+      for (let p = 0; p < paragraphs.length; p++) {
+        const chars = Array.from(paragraphs[p]);
+        let currentLine = '';
+        for (let i = 0; i < chars.length; i++) {
+          const testLine = currentLine + chars[i];
+          const metrics = ctx.measureText(testLine);
+          if (metrics.width > maxWidth && currentLine.length > 0) {
+            lines.push(currentLine);
+            currentLine = chars[i];
+          } else {
+            currentLine = testLine;
+          }
+        }
+        lines.push(currentLine);
+      }
+
+      if (maxLines && lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        let last = lines[maxLines - 1];
+        while (last.length > 1 && ctx.measureText(last + '…').width > maxWidth) {
+          last = last.slice(0, -1);
+        }
+        lines[maxLines - 1] = last + '…';
+      }
+
+      for (let i = 0; i < lines.length; i++) {
+        ctx.fillText(lines[i], x, y + i * lineHeight);
+      }
+      return lines.length * lineHeight;
+    }
+
+    // 1行テキストを幅に合わせて自動縮小して描画
+    function drawFitSingleLine(ctx, text, x, y, maxWidth, baseFontSize, fontWeight, fontFamily) {
+      let size = baseFontSize;
+      ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+      while (size > 14 && ctx.measureText(text).width > maxWidth) {
+        size -= 1;
+        ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+      }
+      ctx.fillText(text, x, y);
+      return size;
+    }
+
+    // ファンタジー風装飾フレーム＆四隅オーナメントの描画
+    function drawOrnaments(ctx, w, h, theme) {
+      const m = 24;
+      const innerM = 34;
+
+      // 外枠ライン
+      ctx.save();
+      ctx.strokeStyle = theme.accent;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(m, m, w - m * 2, h - m * 2);
+
+      // 内枠細線
+      ctx.strokeStyle = theme.cardBorder;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(innerM, innerM, w - innerM * 2, h - innerM * 2);
+
+      // 四隅のダイヤ＆L字装飾
+      const cornerLen = 28;
+      const corners = [
+        [m, m, 1, 1],
+        [w - m, m, -1, 1],
+        [m, h - m, 1, -1],
+        [w - m, h - m, -1, -1]
+      ];
+
+      ctx.fillStyle = theme.accent;
+      ctx.strokeStyle = theme.accent;
+      ctx.lineWidth = 4;
+
+      corners.forEach(([cx, cy, dx, dy]) => {
+        // 太いL字コーナー
+        ctx.beginPath();
+        ctx.moveTo(cx, cy + dy * cornerLen);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx + dx * cornerLen, cy);
+        ctx.stroke();
+
+        // ダイヤ飾り
+        const dSize = 7;
+        const ox = cx + dx * 10;
+        const oy = cy + dy * 10;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy - dSize);
+        ctx.lineTo(ox + dSize, oy);
+        ctx.lineTo(ox, oy + dSize);
+        ctx.lineTo(ox - dSize, oy);
+        ctx.closePath();
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    // ==========================================
+    // 3. メイン描画エンジン（横長 / 縦長・正方形両対応）
+    // ==========================================
+    function renderPoster() {
+      const theme = THEMES[state.theme];
+      const dim = ASPECTS[state.aspect];
+      canvas.width = dim.width;
+      canvas.height = dim.height;
+
+      const W = dim.width;
+      const H = dim.height;
+      const isLandscape = state.aspect === 'landscape';
+
+      const fontTitle = state.font === 'serif'
+        ? '"Shippori Mincho", serif'
+        : '"Noto Sans JP", sans-serif';
+      const fontBody = '"Noto Sans JP", sans-serif';
+
+      // 入力値の取得（未入力時のフォールバック付き）
+      const titleStr = els.bannerTitle.value.trim() || 'ギルドメンバー募集';
+      const guildNameStr = els.guildName.value.trim() || '星屑の旅団';
+      const serverStr = els.serverName.value.trim() || 'S12';
+      const curM = els.currentMembers.value.trim();
+      const maxM = els.maxMembers.value.trim();
+      const memberStr = (curM && maxM) ? `${curM} / ${maxM}人` : (curM ? `${curM}人` : '45 / 60人');
+
+      const rawStyles = els.playStyleText.value.trim() || 'まったり / 無言OK / 雑談歓迎';
+      const styleTags = rawStyles.split(/[\/／、,]+/).map(s => s.trim()).filter(Boolean);
+
+      const powerStr = els.powerReq.value.trim() || '制限なし（初心者さんも歓迎！）';
+      const loginStr = els.loginFreq.value.trim() || '毎日ログイン（連絡なし3日未ログインで除名）';
+      const eventStr = els.guildEvent.value.trim() || '参加自由、可能な範囲で協力';
+      const messageStr = els.guildMessage.value.trim() || 'マイペースに楽しんでいるギルドです！無言でも挨拶だけでもOK。イベント報酬を一緒に狙える方大歓迎です！';
+      const joinStr = els.joinMethod.value.trim() || 'ゲーム内から直接申請OK / 申請前にリプライ・DMをお願いします';
+
+      // --- A. 背景描画 ---
+      ctx.save();
+      if (state.bgImage) {
+        // アスペクト比を維持してカバー描画（object-fit: cover相当）
+        const img = state.bgImage;
+        const imgRatio = img.width / img.height;
+        const canvasRatio = W / H;
+        let drawW, drawH, offsetX, offsetY;
+
+        if (imgRatio > canvasRatio) {
+          drawH = H;
+          drawW = H * imgRatio;
+          offsetX = (W - drawW) / 2;
+          offsetY = 0;
+        } else {
+          drawW = W;
+          drawH = W / imgRatio;
+          offsetX = 0;
+          offsetY = (H - drawH) / 2;
+        }
+
+        if (state.bgBlur > 0) {
+          ctx.filter = `blur(${state.bgBlur}px)`;
+        }
+        // ぼかし端の白抜け防止のため少し拡大描画
+        const pad = state.bgBlur * 2;
+        ctx.drawImage(img, offsetX - pad, offsetY - pad, drawW + pad * 2, drawH + pad * 2);
+        ctx.filter = 'none';
+
+        // 文字視認性確保のためのオーバーレイ
+        if (theme.isLight) {
+          ctx.fillStyle = `rgba(248, 250, 252, ${state.bgOverlay})`;
+        } else {
+          ctx.fillStyle = `rgba(8, 12, 24, ${state.bgOverlay})`;
+        }
+        ctx.fillRect(0, 0, W, H);
+      } else {
+        // デフォルトのファンタジーグラデーション背景
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, theme.bgGrad[0]);
+        grad.addColorStop(0.5, theme.bgGrad[1]);
+        grad.addColorStop(1, theme.bgGrad[2]);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 背景の魔法陣風幾何学ライン（装飾）
+        ctx.save();
+        ctx.strokeStyle = theme.cardBorder;
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.35;
+        const cx = isLandscape ? W * 0.78 : W * 0.5;
+        const cy = isLandscape ? H * 0.5 : H * 0.32;
+        const r1 = isLandscape ? 230 : 280;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r1 * 0.82, 0, Math.PI * 2);
+        ctx.stroke();
+        // 内接八芒星風ポリゴン
+        for (let rot = 0; rot < 2; rot++) {
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const angle = (Math.PI / 2) * i + (rot * Math.PI / 4);
+            const px = cx + Math.cos(angle) * r1 * 0.82;
+            const py = cy + Math.sin(angle) * r1 * 0.82;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // 装飾フレーム描画
+      drawOrnaments(ctx, W, H, theme);
+
+      // --- B. レイアウト分岐描画 ---
+      ctx.textBaseline = 'top';
+
+      if (isLandscape) {
+        // ==========================================
+        // 横長レイアウト (1200 x 675) : 2カラム構成
+        // ==========================================
+        const padX = 64;
+        const padY = 52;
+
+        // 上部ヘッダー帯：ゲームタイトルバッジ ＋ サーバー・人数ピル
+        ctx.font = `700 18px ${fontBody}`;
+        const gameLabel = '⚔️ 杖と剣の伝説  GUILD RECRUITMENT';
+        ctx.fillStyle = theme.accent;
+        ctx.fillText(gameLabel, padX, padY);
+
+        // 右上：サーバー＆現在人数バッジ
+        const metaText = `サーバー: ${serverStr}   |   人数: ${memberStr}`;
+        ctx.font = `700 19px ${fontBody}`;
+        const metaW = ctx.measureText(metaText).width + 36;
+        const metaX = W - padX - metaW;
+        roundRectPath(ctx, metaX, padY - 6, metaW, 38, 19);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = theme.textMain;
+        ctx.fillText(metaText, metaX + 18, padY + 3);
+
+        // 左カラム：メインタイトル・ギルド名・スタイルタグ・一言
+        const leftX = padX;
+        const leftW = 540;
+
+        // 「ギルドメンバー募集」タイトル
+        ctx.fillStyle = theme.accent;
+        drawFitSingleLine(ctx, `【${titleStr}】`, leftX, 102, leftW, 44, '900', fontTitle);
+
+        // ギルド名（大きく強調）
+        ctx.fillStyle = theme.textMain;
+        ctx.save();
+        if (!theme.isLight) {
+          ctx.shadowColor = 'rgba(0,0,0,0.6)';
+          ctx.shadowBlur = 10;
+        }
+        drawFitSingleLine(ctx, guildNameStr, leftX, 162, leftW, 56, '900', fontTitle);
+        ctx.restore();
+
+        // 区切り装飾ライン
+        const lineGrad = ctx.createLinearGradient(leftX, 0, leftX + leftW, 0);
+        lineGrad.addColorStop(0, theme.accent);
+        lineGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = lineGrad;
+        ctx.fillRect(leftX, 232, leftW, 3);
+
+        // プレイスタイルバッジ群
+        let tagX = leftX;
+        let tagY = 250;
+        ctx.font = `700 17px ${fontBody}`;
+        styleTags.slice(0, 6).forEach(tag => {
+          const tw = ctx.measureText(`#${tag}`).width + 24;
+          if (tagX + tw > leftX + leftW) {
+            tagX = leftX;
+            tagY += 40;
+          }
+          roundRectPath(ctx, tagX, tagY, tw, 32, 8);
+          ctx.fillStyle = theme.tagBg;
+          ctx.fill();
+          ctx.strokeStyle = theme.tagBorder;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.fillStyle = theme.tagText;
+          ctx.fillText(`#${tag}`, tagX + 12, tagY + 6);
+          tagX += tw + 10;
+        });
+
+        // ギルドの雰囲気・一言カード（左下）
+        const msgBoxY = Math.max(tagY + 48, 305);
+        const msgBoxH = H - padY - msgBoxY;
+        roundRectPath(ctx, leftX, msgBoxY, leftW, msgBoxH, 16);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.cardBorder;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = `700 17px ${fontBody}`;
+        ctx.fillStyle = theme.labelColor;
+        ctx.fillText('◆ ギルドの雰囲気・一言', leftX + 20, msgBoxY + 16);
+
+        ctx.font = `500 19px ${fontBody}`;
+        ctx.fillStyle = theme.textMain;
+        const maxMsgLines = msgBoxH > 230 ? 6 : 5;
+        drawWrappedText(ctx, messageStr, leftX + 20, msgBoxY + 48, leftW - 40, 29, maxMsgLines);
+
+        // 右カラム：募集要項 ＋ 加入方法カード
+        const rightX = leftX + leftW + 32;
+        const rightW = W - padX - rightX;
+        const rightTopY = 104;
+        const rightH = H - padY - rightTopY;
+
+        roundRectPath(ctx, rightX, rightTopY, rightW, rightH, 18);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.cardBorder;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // 右カード内ヘッダー
+        ctx.font = `800 22px ${fontTitle}`;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('【 募集要項 】', rightX + 24, rightTopY + 22);
+
+        const items = [
+          { label: '戦力 / レベル条件', val: powerStr },
+          { label: 'ログイン頻度', val: loginStr },
+          { label: 'ギルドイベント', val: eventStr }
+        ];
+
+        let curY = rightTopY + 66;
+        const itemInnerW = rightW - 48;
+
+        items.forEach(item => {
+          // ラベルピル
+          ctx.font = `700 15px ${fontBody}`;
+          const lw = ctx.measureText(item.label).width + 20;
+          roundRectPath(ctx, rightX + 24, curY, lw, 26, 6);
+          ctx.fillStyle = theme.tagBg;
+          ctx.fill();
+          ctx.fillStyle = theme.labelColor;
+          ctx.fillText(item.label, rightX + 34, curY + 4);
+
+          curY += 33;
+          ctx.font = `700 19px ${fontBody}`;
+          ctx.fillStyle = theme.textMain;
+          const usedH = drawWrappedText(ctx, item.val, rightX + 26, curY, itemInnerW, 27, 2);
+          curY += usedH + 16;
+        });
+
+        // 加入方法エリア（右カード下部ハイライト）
+        const joinBoxH = 108;
+        const joinBoxY = rightTopY + rightH - joinBoxH - 18;
+        roundRectPath(ctx, rightX + 18, joinBoxY, rightW - 36, joinBoxH, 12);
+        ctx.fillStyle = theme.tagBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.font = `800 17px ${fontBody}`;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('✉ 加入方法', rightX + 34, joinBoxY + 14);
+
+        ctx.font = `700 18px ${fontBody}`;
+        ctx.fillStyle = theme.textMain;
+        drawWrappedText(ctx, joinStr, rightX + 34, joinBoxY + 42, rightW - 68, 26, 2);
+
+      } else {
+        // ==========================================
+        // 縦長 (1080 x 1350) & 正方形 (1080 x 1080) レイアウト
+        // ==========================================
+        const isPortrait = state.aspect === 'portrait';
+        const padX = 68;
+        const contentW = W - padX * 2;
+        let curY = isPortrait ? 64 : 54;
+
+        // 上部ロゴテキスト
+        ctx.font = `700 20px ${fontBody}`;
+        ctx.fillStyle = theme.accent;
+        ctx.textAlign = 'center';
+        ctx.fillText('⚔️ 杖と剣の伝説  GUILD RECRUITMENT ⚔️', W / 2, curY);
+        curY += isPortrait ? 40 : 34;
+
+        // 「【ギルドメンバー募集】」
+        ctx.fillStyle = theme.accent;
+        drawFitSingleLine(ctx, `【${titleStr}】`, W / 2, curY, contentW, isPortrait ? 52 : 44, '900', fontTitle);
+        curY += isPortrait ? 68 : 56;
+
+        // ギルド名
+        ctx.save();
+        if (!theme.isLight) {
+          ctx.shadowColor = 'rgba(0,0,0,0.65)';
+          ctx.shadowBlur = 12;
+        }
+        ctx.fillStyle = theme.textMain;
+        drawFitSingleLine(ctx, guildNameStr, W / 2, curY, contentW, isPortrait ? 68 : 56, '900', fontTitle);
+        ctx.restore();
+        curY += isPortrait ? 86 : 70;
+
+        // サーバー＆現在人数ピル（中央揃え）
+        const metaText = `サーバー：${serverStr}    ｜    現在の人数：${memberStr}`;
+        ctx.font = `700 22px ${fontBody}`;
+        const metaW = Math.min(ctx.measureText(metaText).width + 56, contentW);
+        roundRectPath(ctx, (W - metaW) / 2, curY, metaW, 46, 23);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.fillStyle = theme.textMain;
+        ctx.fillText(metaText, W / 2, curY + 11);
+        curY += isPortrait ? 66 : 56;
+
+        // プレイスタイルタグ（中央揃え折り返し）
+        ctx.textAlign = 'left';
+        ctx.font = `700 19px ${fontBody}`;
+        const tagWidths = styleTags.slice(0, 6).map(t => ({
+          label: `#${t}`,
+          w: ctx.measureText(`#${t}`).width + 28
+        }));
+
+        // 行ごとにグループ化して中央寄せ描画
+        let rows = [];
+        let currentRow = [];
+        let currentRowW = 0;
+        tagWidths.forEach(item => {
+          if (currentRowW + item.w > contentW && currentRow.length > 0) {
+            rows.push({ items: currentRow, totalW: currentRowW - 12 });
+            currentRow = [item];
+            currentRowW = item.w + 12;
+          } else {
+            currentRow.push(item);
+            currentRowW += item.w + 12;
+          }
+        });
+        if (currentRow.length > 0) {
+          rows.push({ items: currentRow, totalW: currentRowW - 12 });
+        }
+
+        rows.slice(0, 2).forEach(row => {
+          let rx = (W - row.totalW) / 2;
+          row.items.forEach(item => {
+            roundRectPath(ctx, rx, curY, item.w, 36, 9);
+            ctx.fillStyle = theme.tagBg;
+            ctx.fill();
+            ctx.strokeStyle = theme.tagBorder;
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+
+            ctx.fillStyle = theme.tagText;
+            ctx.fillText(item.label, rx + 14, curY + 7);
+            rx += item.w + 12;
+          });
+          curY += 46;
+        });
+
+        curY += isPortrait ? 14 : 6;
+
+        // 募集要項カード
+        const reqCardH = isPortrait ? 330 : 275;
+        roundRectPath(ctx, padX, curY, contentW, reqCardH, 18);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.cardBorder;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.font = `800 24px ${fontTitle}`;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('【 募集要項 】', padX + 28, curY + 20);
+
+        const reqItems = [
+          { label: '戦力 / レベル条件', val: powerStr },
+          { label: 'ログイン頻度', val: loginStr },
+          { label: 'ギルドイベント', val: eventStr }
+        ];
+
+        let ry = curY + (isPortrait ? 66 : 56);
+        const rowStep = isPortrait ? 86 : 70;
+        reqItems.forEach(item => {
+          ctx.font = `700 17px ${fontBody}`;
+          const lw = ctx.measureText(item.label).width + 22;
+          roundRectPath(ctx, padX + 28, ry, lw, 30, 7);
+          ctx.fillStyle = theme.tagBg;
+          ctx.fill();
+          ctx.fillStyle = theme.labelColor;
+          ctx.fillText(item.label, padX + 39, ry + 5);
+
+          ctx.font = `700 21px ${fontBody}`;
+          ctx.fillStyle = theme.textMain;
+          drawWrappedText(ctx, item.val, padX + 32, ry + 36, contentW - 64, 28, 1);
+          ry += rowStep;
+        });
+
+        curY += reqCardH + (isPortrait ? 24 : 16);
+
+        // ギルドの雰囲気・一言カード
+        const joinCardH = isPortrait ? 130 : 112;
+        const bottomMargin = isPortrait ? 60 : 50;
+        const msgCardH = H - bottomMargin - joinCardH - (isPortrait ? 22 : 14) - curY;
+
+        roundRectPath(ctx, padX, curY, contentW, msgCardH, 18);
+        ctx.fillStyle = theme.cardBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.cardBorder;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        ctx.font = `800 22px ${fontTitle}`;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('【 ギルドの雰囲気・一言 】', padX + 28, curY + 18);
+
+        ctx.font = `500 21px ${fontBody}`;
+        ctx.fillStyle = theme.textMain;
+        const msgMaxLines = isPortrait ? 6 : 4;
+        drawWrappedText(ctx, messageStr, padX + 28, curY + 54, contentW - 56, 32, msgMaxLines);
+
+        curY += msgCardH + (isPortrait ? 22 : 14);
+
+        // 加入方法カード
+        roundRectPath(ctx, padX, curY, contentW, joinCardH, 18);
+        ctx.fillStyle = theme.tagBg;
+        ctx.fill();
+        ctx.strokeStyle = theme.accent;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.font = `800 22px ${fontTitle}`;
+        ctx.fillStyle = theme.accent;
+        ctx.fillText('✉ 【 加入方法 】', padX + 28, curY + 18);
+
+        ctx.font = `700 21px ${fontBody}`;
+        ctx.fillStyle = theme.textMain;
+        drawWrappedText(ctx, joinStr, padX + 28, curY + 54, contentW - 56, 30, 2);
+      }
+    }
+
+    // ==========================================
+    // 4. UIイベント＆インタラクション
+    // ==========================================
+
+    // トースト通知
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toastText.textContent = msg;
+      els.toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    // テーマ選択ボタン
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.theme;
+        document.querySelectorAll('.theme-btn').forEach(b => {
+          b.classList.remove('border-amber-400', 'active');
+          b.classList.add('border-slate-700');
+        });
+        btn.classList.remove('border-slate-700');
+        btn.classList.add('border-amber-400', 'active');
+        renderPoster();
+      });
+    });
+
+    // アスペクト比選択ボタン
+    document.querySelectorAll('.aspect-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.aspect = btn.dataset.aspect;
+        els.resolutionBadge.textContent = ASPECTS[state.aspect].label;
+
+        document.querySelectorAll('.aspect-btn').forEach(b => {
+          b.className = 'aspect-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition cursor-pointer';
+        });
+        btn.className = 'aspect-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/50 transition cursor-pointer';
+        renderPoster();
+      });
+    });
+
+    // フォント切り替えボタン
+    document.querySelectorAll('.font-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.font = btn.dataset.font;
+        const baseFontClass = state.font === 'serif' ? 'font-serif' : 'font-sans';
+
+        document.querySelectorAll('.font-btn').forEach(b => {
+          const fCls = b.dataset.font === 'serif' ? 'font-serif' : 'font-sans';
+          b.className = `font-btn py-1.5 px-2 rounded-lg text-xs font-medium ${fCls} text-slate-400 hover:text-white transition cursor-pointer`;
+        });
+        btn.className = `font-btn py-1.5 px-2 rounded-lg text-xs font-bold ${baseFontClass} bg-amber-500/20 text-amber-300 border border-amber-400/50 transition cursor-pointer`;
+        renderPoster();
+      });
+    });
+
+    // 背景画像アップロード
+    els.bgImageInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          state.bgImage = img;
+          els.btnRemoveBg.classList.remove('hidden');
+          els.bgControls.classList.remove('opacity-50', 'pointer-events-none');
+          renderPoster();
+          showToast('背景画像を読み込みました');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 背景画像解除
+    els.btnRemoveBg.addEventListener('click', () => {
+      state.bgImage = null;
+      els.bgImageInput.value = '';
+      els.btnRemoveBg.classList.add('hidden');
+      els.bgControls.classList.add('opacity-50', 'pointer-events-none');
+      renderPoster();
+      showToast('背景画像を解除しました');
+    });
+
+    // 背景スライダー
+    els.bgOverlay.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      state.bgOverlay = val / 100;
+      els.overlayValText.textContent = `${val}%`;
+      renderPoster();
+    });
+
+    els.bgBlur.addEventListener('input', (e) => {
+      const val = parseInt(e.target.value, 10);
+      state.bgBlur = val;
+      els.blurValText.textContent = `${val}px`;
+      renderPoster();
+    });
+
+    // プレイスタイルチップ
+    function syncStyleChips() {
+      document.querySelectorAll('.style-chip').forEach(btn => {
+        const s = btn.dataset.style;
+        if (state.selectedStyles.includes(s)) {
+          btn.classList.remove('bg-slate-950', 'text-slate-300', 'border-slate-700');
+          btn.classList.add('bg-amber-500/20', 'text-amber-300', 'border-amber-400');
+        } else {
+          btn.classList.add('bg-slate-950', 'text-slate-300', 'border-slate-700');
+          btn.classList.remove('bg-amber-500/20', 'text-amber-300', 'border-amber-400');
+        }
+      });
+    }
+
+    document.querySelectorAll('.style-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = btn.dataset.style;
+        if (state.selectedStyles.includes(s)) {
+          state.selectedStyles = state.selectedStyles.filter(item => item !== s);
+        } else {
+          state.selectedStyles.push(s);
+        }
+        syncStyleChips();
+        els.playStyleText.value = state.selectedStyles.join(' / ');
+        renderPoster();
+      });
+    });
+
+    // クイック入力＆プリセット
+    document.querySelectorAll('.quick-fill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.target);
+        if (target) {
+          target.value = btn.dataset.val;
+          renderPoster();
+        }
+      });
+    });
+
+    document.querySelectorAll('.msg-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.msg;
+        if (MESSAGE_PRESETS[key]) {
+          els.guildMessage.value = MESSAGE_PRESETS[key];
+          renderPoster();
+        }
+      });
+    });
+
+    // 全テキスト入力のリアルタイム反映
+    [
+      els.bannerTitle, els.guildName, els.serverName,
+      els.currentMembers, els.maxMembers, els.playStyleText,
+      els.powerReq, els.loginFreq, els.guildEvent,
+      els.guildMessage, els.joinMethod
+    ].forEach(el => {
+      el.addEventListener('input', renderPoster);
+    });
+
+    // サンプル入力
+    els.btnSample.addEventListener('click', () => {
+      els.bannerTitle.value = 'ギルドメンバー募集';
+      els.guildName.value = '星屑の旅団';
+      els.serverName.value = 'S12';
+      els.currentMembers.value = '48';
+      els.maxMembers.value = '60';
+      state.selectedStyles = ['まったり', '無言OK', 'イベント協力'];
+      syncStyleChips();
+      els.playStyleText.value = state.selectedStyles.join(' / ');
+      els.powerReq.value = '制限なし（初心者さんも大歓迎！）';
+      els.loginFreq.value = '毎日ログイン（連絡なし3日未ログインで除名）';
+      els.guildEvent.value = '参加自由、可能な範囲で協力';
+      els.guildMessage.value = 'マイペースに楽しんでいるギルドです！無言でも挨拶だけでもOK。イベント報酬を一緒に狙える方大歓迎です！';
+      els.joinMethod.value = 'ゲーム内から直接申請OK（自動承認）';
+      renderPoster();
+      showToast('サンプルデータを反映しました');
+    });
+
+    // クリア
+    els.btnReset.addEventListener('click', () => {
+      els.bannerTitle.value = 'ギルドメンバー募集';
+      els.guildName.value = '';
+      els.serverName.value = '';
+      els.currentMembers.value = '';
+      els.maxMembers.value = '';
+      state.selectedStyles = [];
+      syncStyleChips();
+      els.playStyleText.value = '';
+      els.powerReq.value = '';
+      els.loginFreq.value = '';
+      els.guildEvent.value = '';
+      els.guildMessage.value = '';
+      els.joinMethod.value = '';
+      renderPoster();
+      showToast('入力内容をクリアしました');
+    });
+
+    // PNG画像ダウンロード
+    els.btnDownload.addEventListener('click', () => {
+      try {
+        renderPoster();
+        const gName = (els.guildName.value.trim() || 'guild').replace(/[\\\/:*?"<>|]/g, '_');
+        const link = document.createElement('a');
+        link.download = `杖と剣の伝説_募集_${gName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('PNG画像をダウンロードしました！');
+      } catch (err) {
+        showToast('画像の保存に失敗しました');
+      }
+    });
+
+    // Webフォント読み込み完了後に初回描画を実行
+    window.addEventListener('load', () => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          renderPoster();
+        });
+      } else {
+        renderPoster();
+      }
+    });
+  </script>
+</body>
+</html>
